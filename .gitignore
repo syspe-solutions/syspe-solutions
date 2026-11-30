@@ -1,0 +1,10 @@
+# Material de referência (não vai para o site)
+description.md
+manual.html
+/syspe_*.svg
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+*Zone.Identifier
