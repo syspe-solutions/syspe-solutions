@@ -6,10 +6,22 @@
   <title>SysPE Solutions — Software corporativo sob medida</title>
   <meta name="description" content="A SysPE projeta, constrói e mantém sistemas para empresas com entregas curtas e acompanhamento contínuo. Sistemas sob medida, integrações, observabilidade e modernização.">
   <meta name="theme-color" content="#0F172A">
-  <meta property="og:title" content="SysPE Solutions">
-  <meta property="og:description" content="Software corporativo que funciona. E continua funcionando.">
+  <link rel="canonical" href="https://syspe.solutions/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="SysPE Solutions">
+  <meta property="og:url" content="https://syspe.solutions/">
+  <meta property="og:title" content="SysPE Solutions">
+  <meta property="og:description" content="Software corporativo que funciona. E continua funcionando.">
+  <meta property="og:image" content="https://syspe.solutions/assets/img/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Software corporativo que funciona. E continua funcionando. SysPE Solutions">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SysPE Solutions">
+  <meta name="twitter:description" content="Software corporativo que funciona. E continua funcionando.">
+  <meta name="twitter:image" content="https://syspe.solutions/assets/img/og-image.png">
   <link rel="icon" type="image/svg+xml" href="assets/img/syspe_symbol.svg">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
@@ -28,7 +40,8 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="marca" href="./" aria-label="SysPE Solutions, página inicial">
-        <img src="assets/img/syspe_lockup_white.svg" alt="SysPE Solutions" width="327" height="175">
+        <img class="logo-claro" src="assets/img/syspe_lockup_blue.svg" alt="SysPE Solutions" width="327" height="175">
+        <img class="logo-escuro" src="assets/img/syspe_lockup_white.svg" alt="" width="327" height="175" aria-hidden="true">
       </a>
       <button class="menu-toggle" type="button" aria-controls="nav-principal" aria-expanded="false">
         <span>Menu</span>
@@ -53,7 +66,6 @@
     <!-- 1. Hero -->
     <section class="hero" aria-labelledby="hero-titulo">
       <div class="container">
-        <span class="legenda hero-rotulo">Software corporativo sob medida</span>
         <h1 id="hero-titulo" class="display">Software corporativo que funciona. <em>E continua funcionando.</em></h1>
 
         <div class="hero-base">
@@ -63,52 +75,31 @@
               <svg width="20" height="20" aria-hidden="true"><use href="#i-whatsapp"/></svg>
               Conte seu desafio
             </a>
-            <a class="btn btn-linha" href="#solucoes">Ver soluções</a>
           </div>
         </div>
-
-        <dl class="hero-fatos">
-          <div>
-            <dt class="legenda">Atuação</dt>
-            <dd>Sistemas, integrações e observabilidade</dd>
-          </div>
-          <div>
-            <dt class="legenda">Entregas</dt>
-            <dd>Ciclos de 15 dias, com software em uso desde cedo</dd>
-          </div>
-          <div>
-            <dt class="legenda">Depois da entrega</dt>
-            <dd>Operamos e evoluímos o que entregamos</dd>
-          </div>
-        </dl>
       </div>
     </section>
 
     <!-- 2. Soluções -->
     <section class="secao" id="solucoes" aria-labelledby="solucoes-titulo">
       <div class="container grade-secao">
-        <p class="legenda rotulo-secao">Soluções<small>Para empresas</small></p>
+        <p class="legenda rotulo-secao">Soluções</p>
         <div class="conteudo-secao">
           <h2 id="solucoes-titulo" class="titulo">Do primeiro requisito à operação diária.</h2>
           <div class="servicos">
             <article class="servico">
-              <span class="legenda">Aplicações</span>
               <h3>Sistemas sob medida</h3>
               <p>Aplicações web e de back-office feitas para o processo do cliente, e não o contrário.</p>
             </article>
             <article class="servico">
-              <span class="legenda">Integração</span>
               <h3>Integrações e APIs</h3>
               <p>Conectamos ERPs, CRMs e sistemas antigos, com contratos claros e rastreabilidade.</p>
             </article>
             <article class="servico">
-              <span class="legenda">Operação</span>
               <h3>Observabilidade</h3>
               <p>Monitoramento e alertas para achar problemas antes dos usuários.</p>
-              <a class="link-seta" href="https://github.com/syspe-solutions/monium" rel="noopener">Conheça o monium <svg width="16" height="16" aria-hidden="true"><use href="#i-seta"/></svg></a>
             </article>
             <article class="servico">
-              <span class="legenda">Legado</span>
               <h3>Modernização</h3>
               <p>Evolução aos poucos de sistemas que já existem, sem reescritas arriscadas.</p>
             </article>
@@ -120,7 +111,7 @@
     <!-- 3. Processo -->
     <section class="secao secao-nevoa" id="processo" aria-labelledby="processo-titulo">
       <div class="container grade-secao">
-        <p class="legenda rotulo-secao">Processo<small>Como trabalhamos</small></p>
+        <p class="legenda rotulo-secao">Processo</p>
         <div class="conteudo-secao">
           <h2 id="processo-titulo" class="titulo">Quatro etapas, nesta ordem.</h2>
           <ol class="etapas">
@@ -148,13 +139,10 @@
     <!-- 4. Projetos -->
     <section class="secao secao-projetos" id="projetos" aria-labelledby="projetos-titulo">
       <div class="container grade-secao">
-        <p class="legenda rotulo-secao">Projetos<small>No GitHub</small></p>
+        <p class="legenda rotulo-secao">Projetos</p>
         <div class="conteudo-secao">
           <div class="os-topo">
-            <div>
-              <h2 id="projetos-titulo" class="titulo-menor">Ferramentas que usamos no dia a dia.</h2>
-              <p class="apoio">Algumas das ferramentas que criamos para os nossos projetos estão publicadas e podem ser usadas por qualquer equipe.</p>
-            </div>
+            <h2 id="projetos-titulo" class="titulo-menor">Ferramentas que usamos no dia a dia.</h2>
             <a class="link-seta" href="open-source/">Ver todos <svg width="16" height="16" aria-hidden="true"><use href="#i-seta"/></svg></a>
           </div>
           <ul class="lista-repos" data-repos="3" aria-live="polite"></ul>
@@ -166,7 +154,7 @@
     <!-- 5. Contato -->
     <section class="contato" id="contato" aria-labelledby="contato-titulo">
       <div class="container grade-secao">
-        <p class="legenda rotulo-secao">Contato<small>WhatsApp ou e-mail</small></p>
+        <p class="legenda rotulo-secao">Contato</p>
         <div class="conteudo-secao">
           <h2 id="contato-titulo">Fale conosco.</h2>
           <p class="apoio">Descreva o desafio em poucas linhas. Quem responde é a equipe que vai construir a solução.</p>
@@ -177,39 +165,55 @@
             </a>
             <p class="contato-email">ou escreva para <a data-email href="mailto:contato@syspe.solutions">contato@syspe.solutions</a></p>
           </div>
-          <div class="assuntos">
-            <p>Se preferir, comece por um assunto:</p>
-            <ul>
-              <li><a href="#contato" data-whatsapp="Olá, SysPE! Vim pelo site e preciso de um sistema sob medida.">Sistema sob medida</a></li>
-              <li><a href="#contato" data-whatsapp="Olá, SysPE! Vim pelo site e quero conversar sobre integrações e APIs.">Integrações e APIs</a></li>
-              <li><a href="#contato" data-whatsapp="Olá, SysPE! Vim pelo site e quero melhorar o monitoramento dos nossos sistemas.">Observabilidade</a></li>
-              <li><a href="#contato" data-whatsapp="Olá, SysPE! Vim pelo site e temos um sistema legado para modernizar.">Modernização de legado</a></li>
-            </ul>
-          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <a class="whats-flutuante" href="#contato" data-whatsapp aria-label="Conversar no WhatsApp">
-    <svg width="22" height="22" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-    <span>WhatsApp</span>
-  </a>
-
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <a class="marca" href="./" aria-label="SysPE Solutions, página inicial">
+    <div class="container">
+      <div class="footer-grade">
+        <a class="marca footer-marca" href="./" aria-label="SysPE Solutions, página inicial">
           <img src="assets/img/syspe_lockup_white.svg" alt="SysPE Solutions" width="327" height="175" loading="lazy">
         </a>
-        <p class="footer-texto">Software corporativo sob medida.</p>
+        <nav class="footer-colunas" aria-label="Rodapé">
+          <div class="footer-coluna">
+            <h2>Soluções</h2>
+            <ul>
+              <li><a href="#solucoes">Sistemas sob medida</a></li>
+              <li><a href="#solucoes">Integrações e APIs</a></li>
+              <li><a href="#solucoes">Observabilidade</a></li>
+              <li><a href="#solucoes">Modernização</a></li>
+            </ul>
+          </div>
+          <div class="footer-coluna">
+            <h2>Empresa</h2>
+            <ul>
+              <li><a href="#processo">Processo</a></li>
+              <li><a href="#projetos">Projetos</a></li>
+            </ul>
+          </div>
+          <div class="footer-coluna">
+            <h2>Contato</h2>
+            <ul>
+              <li><a href="#contato" data-whatsapp>WhatsApp</a></li>
+              <li><a data-email data-email-manter-texto href="mailto:contato@syspe.solutions">E-mail</a></li>
+            </ul>
+          </div>
+          <div class="footer-coluna">
+            <h2>Termos e políticas</h2>
+            <ul>
+              <li><a href="privacidade/">Política de privacidade</a></li>
+            </ul>
+          </div>
+        </nav>
       </div>
-      <ul class="footer-links">
-        <li><a href="#contato" data-whatsapp>WhatsApp</a></li>
-        <li><a href="https://github.com/syspe-solutions" rel="noopener">GitHub</a></li>
-        <li><a href="privacidade/">Privacidade</a></li>
-      </ul>
-      <p class="copyright">© SysPE Solutions</p>
+      <div class="footer-base">
+        <p>© 2026 SysPE Solutions</p>
+        <a class="footer-social" href="https://github.com/syspe-solutions" rel="noopener" aria-label="SysPE Solutions no GitHub">
+          <svg width="20" height="20" aria-hidden="true"><use href="#i-github"/></svg>
+        </a>
+      </div>
     </div>
   </footer>
 

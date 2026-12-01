@@ -36,12 +36,18 @@
     if (!a.hasAttribute("data-email-manter-texto")) a.textContent = CFG.emailContato;
   });
 
-  /* ---------- Cabeçalho: sombra ao rolar ---------- */
+  /* ---------- Cabeçalho ao rolar: fundo escuro depois do topo ---------- */
   var header = document.querySelector(".site-header");
   if (header) {
-    var aoRolar = function () { header.classList.toggle("rolado", window.scrollY > 8); };
-    aoRolar();
-    window.addEventListener("scroll", aoRolar, { passive: true });
+    var agendado = false;
+    var atualizarHeader = function () {
+      agendado = false;
+      header.classList.toggle("rolado", window.scrollY > 12);
+    };
+    atualizarHeader();
+    window.addEventListener("scroll", function () {
+      if (!agendado) { agendado = true; window.requestAnimationFrame(atualizarHeader); }
+    }, { passive: true });
   }
 
   /* ---------- Menu mobile ---------- */
@@ -86,22 +92,6 @@
       var s = document.getElementById(id);
       if (s) obsMenu.observe(s);
     });
-  }
-
-  /* ---------- Botão flutuante de WhatsApp ----------
-     Aparece depois do topo e some quando a seção de contato está na tela. */
-  var flutuante = document.querySelector(".whats-flutuante");
-  var hero = document.querySelector(".hero");
-  var contato = document.getElementById("contato");
-  if (flutuante && "IntersectionObserver" in window) {
-    var heroVisivel = true, contatoVisivel = false, rodapeVisivel = false;
-    var atualizar = function () { flutuante.classList.toggle("visivel", !heroVisivel && !contatoVisivel && !rodapeVisivel); };
-    var rodape = document.querySelector(".site-footer");
-    if (rodape) new IntersectionObserver(function (e) { rodapeVisivel = e[0].isIntersecting; atualizar(); }).observe(rodape);
-    new IntersectionObserver(function (e) { heroVisivel = e[0].isIntersecting; atualizar(); }).observe(hero || document.body);
-    if (contato) new IntersectionObserver(function (e) { contatoVisivel = e[0].isIntersecting; atualizar(); }).observe(contato);
-  } else if (flutuante) {
-    flutuante.classList.add("visivel");
   }
 
   /* ---------- Repositórios do GitHub ---------- */

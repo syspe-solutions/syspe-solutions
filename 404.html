@@ -24,7 +24,8 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="marca" href="/" aria-label="SysPE Solutions, página inicial">
-        <img src="/assets/img/syspe_lockup_white.svg" alt="SysPE Solutions" width="327" height="175">
+        <img class="logo-claro" src="/assets/img/syspe_lockup_blue.svg" alt="SysPE Solutions" width="327" height="175">
+        <img class="logo-escuro" src="/assets/img/syspe_lockup_white.svg" alt="" width="327" height="175" aria-hidden="true">
       </a>
       <button class="menu-toggle" type="button" aria-controls="nav-principal" aria-expanded="false">
         <span>Menu</span>
@@ -56,19 +57,49 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <a class="marca" href="/" aria-label="SysPE Solutions, página inicial">
+    <div class="container">
+      <div class="footer-grade">
+        <a class="marca footer-marca" href="/" aria-label="SysPE Solutions, página inicial">
           <img src="/assets/img/syspe_lockup_white.svg" alt="SysPE Solutions" width="327" height="175" loading="lazy">
         </a>
-        <p class="footer-texto">Software corporativo sob medida.</p>
+        <nav class="footer-colunas" aria-label="Rodapé">
+          <div class="footer-coluna">
+            <h2>Soluções</h2>
+            <ul>
+              <li><a href="/#solucoes">Sistemas sob medida</a></li>
+              <li><a href="/#solucoes">Integrações e APIs</a></li>
+              <li><a href="/#solucoes">Observabilidade</a></li>
+              <li><a href="/#solucoes">Modernização</a></li>
+            </ul>
+          </div>
+          <div class="footer-coluna">
+            <h2>Empresa</h2>
+            <ul>
+              <li><a href="/#processo">Processo</a></li>
+              <li><a href="/#projetos">Projetos</a></li>
+            </ul>
+          </div>
+          <div class="footer-coluna">
+            <h2>Contato</h2>
+            <ul>
+              <li><a href="/#contato" data-whatsapp>WhatsApp</a></li>
+              <li><a data-email data-email-manter-texto href="mailto:contato@syspe.solutions">E-mail</a></li>
+            </ul>
+          </div>
+          <div class="footer-coluna">
+            <h2>Termos e políticas</h2>
+            <ul>
+              <li><a href="/privacidade/">Política de privacidade</a></li>
+            </ul>
+          </div>
+        </nav>
       </div>
-      <ul class="footer-links">
-        <li><a href="/#contato" data-whatsapp>WhatsApp</a></li>
-        <li><a href="https://github.com/syspe-solutions" rel="noopener">GitHub</a></li>
-        <li><a href="/privacidade/">Privacidade</a></li>
-      </ul>
-      <p class="copyright">© SysPE Solutions</p>
+      <div class="footer-base">
+        <p>© 2026 SysPE Solutions</p>
+        <a class="footer-social" href="https://github.com/syspe-solutions" rel="noopener" aria-label="SysPE Solutions no GitHub">
+          <svg width="20" height="20" aria-hidden="true"><use href="/#i-github"/></svg>
+        </a>
+      </div>
     </div>
   </footer>
 
