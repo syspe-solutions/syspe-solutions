@@ -36,18 +36,93 @@
     if (!a.hasAttribute("data-email-manter-texto")) a.textContent = CFG.emailContato;
   });
 
-  /* ---------- Cabeçalho ao rolar: fundo escuro depois do topo ---------- */
-  var header = document.querySelector(".site-header");
-  if (header) {
-    var agendado = false;
-    var atualizarHeader = function () {
-      agendado = false;
-      header.classList.toggle("rolado", window.scrollY > 12);
-    };
-    atualizarHeader();
-    window.addEventListener("scroll", function () {
-      if (!agendado) { agendado = true; window.requestAnimationFrame(atualizarHeader); }
-    }, { passive: true });
+  var reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Rolagem suave (Lenis) ----------
+     Mesma técnica usada em sites como o da Cheesecake Labs: a rolagem
+     ganha inércia. Desligada para quem pede menos movimento. */
+  var lenis = null;
+  if (!reduzMovimento && typeof window.Lenis === "function") {
+    lenis = new window.Lenis({
+      duration: 1.15,
+      easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+      smoothWheel: true
+    });
+    var quadro = function (tempo) { lenis.raf(tempo); window.requestAnimationFrame(quadro); };
+    window.requestAnimationFrame(quadro);
+  }
+
+  // Links de âncora (#secao) rolam suavemente, descontando o cabeçalho fixo
+  function alturaHeader() {
+    var h = document.querySelector(".site-header");
+    return h ? h.offsetHeight : 0;
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href*="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey) return;
+    var url = new URL(a.href, location.href);
+    if (url.pathname !== location.pathname || !url.hash || a.hasAttribute("data-whatsapp") && CFG.whatsappNumero) return;
+    var alvo = url.hash === "#conteudo" ? null : document.getElementById(decodeURIComponent(url.hash.slice(1)));
+    if (!alvo) return;
+    e.preventDefault();
+    if (lenis) lenis.scrollTo(alvo, { offset: -alturaHeader() });
+    else window.scrollTo({ top: alvo.getBoundingClientRect().top + window.scrollY - alturaHeader(), behavior: reduzMovimento ? "auto" : "smooth" });
+    if (history.pushState) history.pushState(null, "", url.hash);
+  });
+
+  /* ---------- Animações ao rolar ----------
+     Cada bloco entra subindo poucos pixels enquanto aparece. Itens de uma
+     mesma lista entram em sequência (escalonados). */
+  if (!reduzMovimento && "IntersectionObserver" in window) {
+    var regras = [
+      // [seletor, tipo, deslocamento em px, escalonar irmãos (ms)]
+      [".hero h1", "sobe", 24, 0],
+      [".hero .apoio", "sobe", 16, 0],
+      [".hero-acoes", "sobe", 16, 0],
+      [".rotulo-secao", "lado", 0, 0],
+      [".conteudo-secao > .titulo, .conteudo-secao > h2", "sobe", 24, 0],
+      [".conteudo-secao > .apoio", "sobe", 16, 0],
+      [".servico", "sobe", 16, 90],
+      [".etapas li", "sobe", 16, 110],
+      [".contato-acoes", "sobe", 12, 0],
+      [".pagina-topo h1, .pagina-topo .legenda", "sobe", 24, 0],
+      [".pagina-topo .apoio", "sobe", 16, 0],
+      [".texto-legal > *", "fade", 0, 0],
+      [".footer-coluna", "sobe", 12, 70],
+      [".footer-marca", "fade", 0, 0]
+    ];
+    var alvos = [];
+    regras.forEach(function (r) {
+      var grupos = new Map();
+      document.querySelectorAll(r[0]).forEach(function (el) {
+        if (el.hasAttribute("data-anim")) return;
+        el.setAttribute("data-anim", r[1]);
+        if (r[2]) el.style.setProperty("--anim-y", r[2] + "px");
+        if (r[3]) {
+          var pai = el.parentElement;
+          var i = grupos.get(pai) || 0;
+          el.style.setProperty("--anim-atraso", (i * r[3]) + "ms");
+          grupos.set(pai, i + 1);
+        }
+        alvos.push(el);
+      });
+    });
+    // Abertura da página: título, texto e botão do topo em sequência
+    [".hero h1", ".hero .apoio", ".hero-acoes", ".pagina-topo .legenda", ".pagina-topo h1", ".pagina-topo .apoio"].forEach(function (sel, i) {
+      var el = document.querySelector(sel);
+      if (el) el.style.setProperty("--anim-atraso", (80 + (i % 3) * 120) + "ms");
+    });
+
+    root.classList.add("anima");
+    var obsAnim = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("em-cena"); obsAnim.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
+    alvos.forEach(function (el) { obsAnim.observe(el); });
+
+    // Garantia: nada fica invisível se o observador não disparar (ex.: impressão, abas em segundo plano)
+    window.addEventListener("beforeprint", function () { alvos.forEach(function (el) { el.classList.add("em-cena"); }); });
   }
 
   /* ---------- Menu mobile ---------- */
@@ -59,12 +134,14 @@
       root.classList.remove("menu-aberto");
       toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", "Abrir menu");
+      if (lenis) lenis.start();
     };
     toggle.addEventListener("click", function () {
       var aberto = nav.classList.toggle("aberto");
       root.classList.toggle("menu-aberto", aberto);
       toggle.setAttribute("aria-expanded", String(aberto));
       toggle.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+      if (lenis) { if (aberto) lenis.stop(); else lenis.start(); }
     });
     nav.addEventListener("click", function (e) { if (e.target.closest("a")) fechar(); });
     document.addEventListener("keydown", function (e) {

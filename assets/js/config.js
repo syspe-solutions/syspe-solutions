@@ -2,7 +2,7 @@
 window.SYSPE_CONFIG = {
   // WhatsApp que recebe os contatos: só números, com DDI 55 e DDD.
   // Exemplo: "5581912345678". Enquanto estiver vazio, os botões abrem o e-mail.
-  whatsappNumero: "",
+  whatsappNumero: "5581992951336",
 
   // Mensagem padrão que já vem escrita quando a pessoa abre o WhatsApp
   whatsappMensagem: "Olá, SysPE! Vim pelo site e gostaria de conversar sobre um desafio.",

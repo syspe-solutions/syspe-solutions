@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Projetos — SysPE Solutions</title>
   <meta name="description" content="Ferramentas publicadas pela SysPE Solutions.">
-  <meta name="theme-color" content="#0F172A">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="canonical" href="https://syspe.solutions/open-source/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
@@ -40,22 +40,23 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="marca" href="../" aria-label="SysPE Solutions, página inicial">
-        <img class="logo-claro" src="../assets/img/syspe_lockup_blue.svg" alt="SysPE Solutions" width="327" height="175">
-        <img class="logo-escuro" src="../assets/img/syspe_lockup_white.svg" alt="" width="327" height="175" aria-hidden="true">
+        <img src="../assets/img/syspe_lockup_blue.svg" alt="SysPE Solutions" width="327" height="175">
       </a>
-      <button class="menu-toggle" type="button" aria-controls="nav-principal" aria-expanded="false">
-        <span>Menu</span>
-        <svg class="icone-abrir" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
-        <svg class="icone-fechar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <button class="menu-toggle" type="button" aria-controls="nav-principal" aria-expanded="false" aria-label="Abrir menu">
+        <span class="menu-linhas" aria-hidden="true"><i></i><i></i></span>
       </button>
       <nav class="nav" id="nav-principal" aria-label="Principal">
         <ul class="nav-lista">
           <li><a href="../#solucoes">Soluções</a></li>
           <li><a href="../#processo">Processo</a></li>
-          <li><a href="../#projetos">Projetos</a></li>
         </ul>
         <div class="nav-acoes">
           <a class="btn btn-primario" href="../#contato">Fale conosco</a>
+        </div>
+        <div class="nav-extra">
+          <p class="legenda">Contato</p>
+          <a href="../#contato" data-whatsapp>WhatsApp</a>
+          <a data-email href="mailto:contato@syspe.solutions">contato@syspe.solutions</a>
         </div>
       </nav>
     </div>
@@ -97,7 +98,7 @@
             <h2>Empresa</h2>
             <ul>
               <li><a href="../#processo">Processo</a></li>
-              <li><a href="../#projetos">Projetos</a></li>
+              <li><a href="../open-source/">Código aberto</a></li>
             </ul>
           </div>
           <div class="footer-coluna">
@@ -124,6 +125,7 @@
     </div>
   </footer>
 
+  <script src="../assets/js/vendor/lenis.min.js"></script>
   <script src="../assets/js/config.js"></script>
   <script src="../assets/js/main.js"></script>
 </body>
