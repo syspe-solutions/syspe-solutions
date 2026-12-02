@@ -77,14 +77,16 @@
     var regras = [
       // [seletor, tipo, deslocamento em px, escalonar irmãos (ms)]
       [".hero h1", "sobe", 24, 0],
-      [".hero .apoio", "sobe", 16, 0],
+      [".hero-lead", "sobe", 16, 0],
       [".hero-acoes", "sobe", 16, 0],
-      [".rotulo-secao", "lado", 0, 0],
-      [".conteudo-secao > .titulo, .conteudo-secao > h2", "sobe", 24, 0],
-      [".conteudo-secao > .apoio", "sobe", 16, 0],
-      [".servico", "sobe", 16, 90],
-      [".etapas li", "sobe", 16, 110],
-      [".contato-acoes", "sobe", 12, 0],
+      [".faixa", "fade", 0, 0],
+      [".cabeca h2, .contato h2", "sobe", 24, 0],
+      [".cabeca .lead, .cabeca .link-seta", "sobe", 16, 0],
+      [".cartao", "sobe", 24, 90],
+      [".infra-item", "sobe", 24, 100],
+      [".passo", "sobe", 16, 110],
+      [".faq-item", "sobe", 12, 60],
+      [".contato-lado", "sobe", 16, 0],
       [".pagina-topo h1, .pagina-topo .legenda", "sobe", 24, 0],
       [".pagina-topo .apoio", "sobe", 16, 0],
       [".texto-legal > *", "fade", 0, 0],
@@ -108,9 +110,13 @@
       });
     });
     // Abertura da página: título, texto e botão do topo em sequência
-    [".hero h1", ".hero .apoio", ".hero-acoes", ".pagina-topo .legenda", ".pagina-topo h1", ".pagina-topo .apoio"].forEach(function (sel, i) {
+    [".hero h1", ".hero-lead", ".hero-acoes", ".faixa"].forEach(function (sel, i) {
       var el = document.querySelector(sel);
-      if (el) el.style.setProperty("--anim-atraso", (80 + (i % 3) * 120) + "ms");
+      if (el) el.style.setProperty("--anim-atraso", (60 + i * 110) + "ms");
+    });
+    [".pagina-topo .legenda", ".pagina-topo h1", ".pagina-topo .apoio"].forEach(function (sel, i) {
+      var el = document.querySelector(sel);
+      if (el) el.style.setProperty("--anim-atraso", (80 + i * 120) + "ms");
     });
 
     root.classList.add("anima");

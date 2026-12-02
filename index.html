@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SysPE Solutions — Software corporativo sob medida</title>
-  <meta name="description" content="A SysPE projeta, constrói e mantém sistemas para empresas com entregas curtas e acompanhamento contínuo. Sistemas sob medida, integrações, observabilidade e modernização.">
+  <meta name="description" content="A SysPE projeta, constrói e mantém sistemas para empresas com entregas curtas e acompanhamento contínuo. Sistemas sob medida, integrações, observabilidade, modernização e infraestrutura: montagem do zero, reestruturação, consultoria e cloud (AWS, Azure e Google Cloud).">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="canonical" href="https://syspe.solutions/">
   <meta property="og:type" content="website">
@@ -26,6 +26,7 @@
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
   <script>document.documentElement.classList.add("js")</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto custa um projeto?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do tamanho do problema e do que já existe hoje. Depois de uma conversa inicial, enviamos uma proposta com escopo, prazo e valor definidos antes de começar."}}, {"@type": "Question", "name": "Quanto tempo leva até ter algo funcionando?", "acceptedAnswer": {"@type": "Answer", "text": "Trabalhamos em ciclos de 15 dias. A primeira versão entra em uso cedo, ainda pequena, e cresce a cada ciclo. O prazo total depende do escopo e fica definido na proposta."}}, {"@type": "Question", "name": "Vocês conseguem integrar com o sistema que já usamos?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Conectamos ERPs, CRMs e sistemas antigos por APIs, com contratos claros entre os sistemas e registro de cada troca de dados."}}, {"@type": "Question", "name": "Vocês também cuidam da infraestrutura?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Montamos infraestrutura do zero, reestruturamos ambientes existentes e fazemos consultoria com diagnóstico e plano de ação. Isso inclui redes, VPN, servidores, contêineres, pipelines de deploy e ambientes em nuvem na AWS, Azure e Google Cloud Platform."}}, {"@type": "Question", "name": "Precisamos trocar o sistema antigo?", "acceptedAnswer": {"@type": "Answer", "text": "Não necessariamente. Preferimos evoluir o que já funciona aos poucos, substituindo partes com segurança, em vez de reescrever tudo de uma vez."}}, {"@type": "Question", "name": "Quem fica com o código-fonte?", "acceptedAnswer": {"@type": "Answer", "text": "O código e os dados do sistema são da sua empresa. Entregamos o código com documentação para que outra equipe também consiga mantê-lo."}}, {"@type": "Question", "name": "E depois da entrega?", "acceptedAnswer": {"@type": "Answer", "text": "A SysPE continua operando e evoluindo o que entrega: monitoramento com alertas, correções e novas funcionalidades conforme o uso mostrar o que é preciso."}}, {"@type": "Question", "name": "Como começamos?", "acceptedAnswer": {"@type": "Answer", "text": "Mande uma mensagem pelo WhatsApp contando o desafio em poucas linhas. Marcamos uma conversa para entender o problema e o que significa sucesso para vocês."}}]}</script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -47,8 +48,10 @@
       </button>
       <nav class="nav" id="nav-principal" aria-label="Principal">
         <ul class="nav-lista">
-          <li><a href="#solucoes">Soluções</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+          <li><a href="#infraestrutura">Infraestrutura</a></li>
           <li><a href="#processo">Processo</a></li>
+          <li><a href="#solucoes">Soluções</a></li>
         </ul>
         <div class="nav-acoes">
           <a class="btn btn-primario" href="#contato">Fale conosco</a>
@@ -64,13 +67,12 @@
 
   <main id="conteudo" tabindex="-1">
 
-    <!-- 1. Hero -->
+    <!-- 1. Abertura -->
     <section class="hero" aria-labelledby="hero-titulo">
       <div class="container">
         <h1 id="hero-titulo" class="display">Software corporativo que funciona. <em>E continua funcionando.</em></h1>
-
-        <div class="hero-base">
-          <p class="apoio">A SysPE projeta, constrói e mantém sistemas para empresas, com entregas curtas e acompanhamento depois que o sistema entra em uso.</p>
+        <div class="hero-rodape">
+          <p class="hero-lead">A SysPE projeta, constrói e mantém sistemas para empresas, com entregas curtas e acompanhamento depois que o sistema entra em uso.</p>
           <div class="hero-acoes">
             <a class="btn btn-primario" href="#contato" data-whatsapp>
               <svg width="20" height="20" aria-hidden="true"><use href="#i-whatsapp"/></svg>
@@ -79,78 +81,180 @@
           </div>
         </div>
       </div>
+      <div class="faixa" aria-label="Frentes de atuação">
+        <div class="faixa-trilho">
+          <ul class="faixa-lista"><li>Alertas antes do usuário</li><li>AWS, Azure e Google Cloud</li><li>Consultoria em infraestrutura</li><li>Entregas a cada 15 dias</li><li>ERP e CRM</li><li>Infraestrutura do zero</li><li>Integrações e APIs</li><li>Modernização de legado</li><li>Observabilidade</li><li>Sistemas sob medida</li></ul>
+          <ul class="faixa-lista" aria-hidden="true"><li>Alertas antes do usuário</li><li>AWS, Azure e Google Cloud</li><li>Consultoria em infraestrutura</li><li>Entregas a cada 15 dias</li><li>ERP e CRM</li><li>Infraestrutura do zero</li><li>Integrações e APIs</li><li>Modernização de legado</li><li>Observabilidade</li><li>Sistemas sob medida</li></ul>
+        </div>
+      </div>
     </section>
 
-    <!-- 2. Soluções -->
+    <!-- 2. Soluções: título fixo à esquerda, cartões à direita -->
     <section class="secao" id="solucoes" aria-labelledby="solucoes-titulo">
-      <div class="container grade-secao">
-        <p class="legenda rotulo-secao">Soluções</p>
-        <div class="conteudo-secao">
+      <div class="container dividido">
+        <div class="cabeca cabeca-fixa">
           <h2 id="solucoes-titulo" class="titulo">Do primeiro requisito à operação diária.</h2>
-          <div class="servicos">
-            <article class="servico">
-              <h3>Sistemas sob medida</h3>
-              <p>Aplicações web e de back-office feitas para o processo do cliente, e não o contrário.</p>
-            </article>
-            <article class="servico">
-              <h3>Integrações e APIs</h3>
-              <p>Conectamos ERPs, CRMs e sistemas antigos, com contratos claros e rastreabilidade.</p>
-            </article>
-            <article class="servico">
-              <h3>Observabilidade</h3>
-              <p>Monitoramento e alertas para achar problemas antes dos usuários.</p>
-            </article>
-            <article class="servico">
-              <h3>Modernização</h3>
-              <p>Evolução aos poucos de sistemas que já existem, sem reescritas arriscadas.</p>
-            </article>
-          </div>
+          <p class="lead">Quatro frentes que se completam, do sistema novo à operação do que já existe.</p>
+          <a class="link-seta" href="#contato" data-whatsapp>Conte seu desafio <svg width="16" height="16" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        </div>
+        <div class="cartoes">
+          <article class="cartao">
+            <h3>Sistemas sob medida</h3>
+            <p>Aplicações web e de back-office feitas para o processo do cliente, e não o contrário.</p>
+            <p class="cartao-tags">Aplicações web · Back-office · Portais internos</p>
+          </article>
+          <article class="cartao">
+            <h3>Integrações e APIs</h3>
+            <p>Conectamos ERPs, CRMs e sistemas antigos, com contratos claros e rastreabilidade.</p>
+            <p class="cartao-tags">ERP · CRM · Sistemas legados</p>
+          </article>
+          <article class="cartao">
+            <h3>Observabilidade</h3>
+            <p>Monitoramento e alertas para achar problemas antes dos usuários.</p>
+            <p class="cartao-tags">Métricas · Logs · Alertas</p>
+          </article>
+          <article class="cartao">
+            <h3>Modernização</h3>
+            <p>Evolução aos poucos de sistemas que já existem, sem reescritas arriscadas.</p>
+            <p class="cartao-tags">Migração gradual · Sem parar a operação</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 3. Processo -->
-    <section class="secao secao-nevoa" id="processo" aria-labelledby="processo-titulo">
-      <div class="container grade-secao">
-        <p class="legenda rotulo-secao">Processo</p>
-        <div class="conteudo-secao">
+    <!-- 3. Infraestrutura -->
+    <section class="secao secao-nevoa" id="infraestrutura" aria-labelledby="infra-titulo">
+      <div class="container">
+        <div class="cabeca cabeca-linha">
+          <h2 id="infra-titulo" class="titulo">Infraestrutura do zero ou a partir do que já existe.</h2>
+          <p class="lead">Montamos a base onde os sistemas rodam, reorganizamos ambientes que cresceram sem planejamento e levamos para a nuvem o que faz sentido estar lá.</p>
+        </div>
+        <div class="infra">
+          <article class="infra-item infra-destaque">
+            <p class="infra-rotulo">Montagem do zero</p>
+            <h3>Toda a base, projetada desde o início.</h3>
+            <p>Rede, servidores, contêineres e deploy automatizado, montados juntos e documentados. A empresa começa com uma estrutura que aguenta crescer.</p>
+            <ul class="infra-lista">
+              <li>Acesso remoto seguro por VPN</li>
+              <li>Ambientes padronizados com Docker e Compose</li>
+              <li>Documentação técnica completa</li>
+              <li>Pipelines de CI/CD do build ao deploy</li>
+              <li>Redes segmentadas por VLANs</li>
+            </ul>
+          </article>
+          <article class="infra-item">
+            <p class="infra-rotulo">Reestruturação</p>
+            <h3>Ordem no ambiente que já roda.</h3>
+            <p>Padronizamos servidores, reforçamos a segurança e definimos backups e armazenamento, aos poucos e sem parar a operação.</p>
+          </article>
+          <article class="infra-item">
+            <p class="infra-rotulo">Consultoria</p>
+            <h3>Diagnóstico e plano de ação.</h3>
+            <p>Avaliamos o ambiente atual e entregamos um plano de melhorias com prioridades claras. Também treinamos a equipe para manter o que foi feito.</p>
+          </article>
+          <article class="infra-item infra-cloud">
+            <div class="infra-cloud-texto">
+              <p class="infra-rotulo">Cloud</p>
+              <h3>Na nuvem que faz sentido para cada sistema.</h3>
+              <p>Projetamos, migramos e operamos ambientes nas principais nuvens do mercado, ou combinando nuvem e servidores locais quando é o melhor caminho.</p>
+            </div>
+            <ul class="nuvens" aria-label="Nuvens com que trabalhamos">
+              <li><strong>AWS</strong><span>Amazon Web Services</span></li>
+              <li><strong>Azure</strong><span>Microsoft</span></li>
+              <li><strong>GCP</strong><span>Google Cloud Platform</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Processo: faixa escura com linha do tempo -->
+    <section class="secao secao-noite" id="processo" aria-labelledby="processo-titulo">
+      <div class="container">
+        <div class="cabeca cabeca-linha">
           <h2 id="processo-titulo" class="titulo">Quatro etapas, nesta ordem.</h2>
-          <ol class="etapas">
-            <li>
-              <h3>Entendimento</h3>
-              <p>Mapear o problema e o que significa sucesso.</p>
-            </li>
-            <li>
-              <h3>Entregas curtas</h3>
-              <p>Ciclos de <strong>15 dias</strong>, com software em uso desde cedo.</p>
-            </li>
-            <li>
-              <h3>Qualidade</h3>
-              <p>Testes automatizados, revisão de código e segurança desde o início.</p>
-            </li>
-            <li>
-              <h3>Evolução</h3>
-              <p>A SysPE opera e evolui o que entrega.</p>
-            </li>
-          </ol>
+          <p class="lead">Ciclos de 15 dias, com software em uso desde cedo e acompanhamento depois da entrega.</p>
+        </div>
+        <ol class="passos">
+          <li class="passo">
+            <span class="passo-num" aria-hidden="true">01</span>
+            <h3>Entendimento</h3>
+            <p>Mapear o problema e o que significa sucesso.</p>
+          </li>
+          <li class="passo">
+            <span class="passo-num" aria-hidden="true">02</span>
+            <h3>Entregas curtas</h3>
+            <p>Ciclos de 15 dias, com software em uso desde cedo.</p>
+          </li>
+          <li class="passo">
+            <span class="passo-num" aria-hidden="true">03</span>
+            <h3>Qualidade</h3>
+            <p>Testes automatizados, revisão de código e segurança desde o início.</p>
+          </li>
+          <li class="passo">
+            <span class="passo-num" aria-hidden="true">04</span>
+            <h3>Evolução</h3>
+            <p>A SysPE opera e evolui o que entrega.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. Perguntas frequentes: título fixo à esquerda, respostas à direita -->
+    <section class="secao" id="duvidas" aria-labelledby="duvidas-titulo">
+      <div class="container dividido">
+        <div class="cabeca cabeca-fixa">
+          <h2 id="duvidas-titulo" class="titulo">Perguntas frequentes.</h2>
+          <p class="lead">Não encontrou o que procurava? <a href="#contato" data-whatsapp>Pergunte pelo WhatsApp</a>.</p>
+        </div>
+        <div class="faq">
+            <details class="faq-item" name="faq">
+              <summary>Quanto custa um projeto?<span class="faq-icone" aria-hidden="true"></span></summary>
+              <div class="faq-resposta"><p>Depende do tamanho do problema e do que já existe hoje. Depois de uma conversa inicial, enviamos uma proposta com escopo, prazo e valor definidos antes de começar.</p></div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary>Quanto tempo leva até ter algo funcionando?<span class="faq-icone" aria-hidden="true"></span></summary>
+              <div class="faq-resposta"><p>Trabalhamos em ciclos de 15 dias. A primeira versão entra em uso cedo, ainda pequena, e cresce a cada ciclo. O prazo total depende do escopo e fica definido na proposta.</p></div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary>Vocês conseguem integrar com o sistema que já usamos?<span class="faq-icone" aria-hidden="true"></span></summary>
+              <div class="faq-resposta"><p>Sim. Conectamos ERPs, CRMs e sistemas antigos por APIs, com contratos claros entre os sistemas e registro de cada troca de dados.</p></div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary>Vocês também cuidam da infraestrutura?<span class="faq-icone" aria-hidden="true"></span></summary>
+              <div class="faq-resposta"><p>Sim. Montamos infraestrutura do zero, reestruturamos ambientes existentes e fazemos consultoria com diagnóstico e plano de ação. Isso inclui redes, VPN, servidores, contêineres, pipelines de deploy e ambientes em nuvem na AWS, Azure e Google Cloud Platform.</p></div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary>Precisamos trocar o sistema antigo?<span class="faq-icone" aria-hidden="true"></span></summary>
+              <div class="faq-resposta"><p>Não necessariamente. Preferimos evoluir o que já funciona aos poucos, substituindo partes com segurança, em vez de reescrever tudo de uma vez.</p></div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary>Quem fica com o código-fonte?<span class="faq-icone" aria-hidden="true"></span></summary>
+              <div class="faq-resposta"><p>O código e os dados do sistema são da sua empresa. Entregamos o código com documentação para que outra equipe também consiga mantê-lo.</p></div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary>E depois da entrega?<span class="faq-icone" aria-hidden="true"></span></summary>
+              <div class="faq-resposta"><p>A SysPE continua operando e evoluindo o que entrega: monitoramento com alertas, correções e novas funcionalidades conforme o uso mostrar o que é preciso.</p></div>
+            </details>
+            <details class="faq-item" name="faq">
+              <summary>Como começamos?<span class="faq-icone" aria-hidden="true"></span></summary>
+              <div class="faq-resposta"><p>Mande uma mensagem pelo WhatsApp contando o desafio em poucas linhas. Marcamos uma conversa para entender o problema e o que significa sucesso para vocês.</p></div>
+            </details>
         </div>
       </div>
     </section>
 
-    <!-- 4. Contato -->
+    <!-- 6. Contato: bloco Azul SysPE -->
     <section class="contato" id="contato" aria-labelledby="contato-titulo">
-      <div class="container grade-secao">
-        <p class="legenda rotulo-secao">Contato</p>
-        <div class="conteudo-secao">
-          <h2 id="contato-titulo">Fale conosco.</h2>
-          <p class="apoio">Descreva o desafio em poucas linhas. Quem responde é a equipe que vai construir a solução.</p>
-          <div class="contato-acoes">
-            <a class="btn btn-branco" href="#contato" data-whatsapp>
-              <svg width="22" height="22" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-              Conversar no WhatsApp
-            </a>
-            <p class="contato-email">ou escreva para <a data-email href="mailto:contato@syspe.solutions">contato@syspe.solutions</a></p>
-          </div>
+      <div class="container contato-grade">
+        <h2 id="contato-titulo">Fale conosco.</h2>
+        <div class="contato-lado">
+          <p class="lead">Descreva o desafio em poucas linhas. Quem responde é a equipe que vai construir a solução.</p>
+          <a class="btn btn-branco" href="#contato" data-whatsapp>
+            <svg width="22" height="22" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            Conversar no WhatsApp
+          </a>
+          <p class="contato-email">ou escreva para <a data-email href="mailto:contato@syspe.solutions">contato@syspe.solutions</a></p>
         </div>
       </div>
     </section>
@@ -166,24 +270,26 @@
           <div class="footer-coluna">
             <h2>Soluções</h2>
             <ul>
-              <li><a href="#solucoes">Sistemas sob medida</a></li>
+              <li><a href="#infraestrutura">Infraestrutura</a></li>
               <li><a href="#solucoes">Integrações e APIs</a></li>
-              <li><a href="#solucoes">Observabilidade</a></li>
               <li><a href="#solucoes">Modernização</a></li>
+              <li><a href="#solucoes">Observabilidade</a></li>
+              <li><a href="#solucoes">Sistemas sob medida</a></li>
             </ul>
           </div>
           <div class="footer-coluna">
             <h2>Empresa</h2>
             <ul>
-              <li><a href="#processo">Processo</a></li>
               <li><a href="open-source/">Código aberto</a></li>
+              <li><a href="#duvidas">Perguntas frequentes</a></li>
+              <li><a href="#processo">Processo</a></li>
             </ul>
           </div>
           <div class="footer-coluna">
             <h2>Contato</h2>
             <ul>
-              <li><a href="#contato" data-whatsapp>WhatsApp</a></li>
               <li><a data-email data-email-manter-texto href="mailto:contato@syspe.solutions">E-mail</a></li>
+              <li><a href="#contato" data-whatsapp>WhatsApp</a></li>
             </ul>
           </div>
           <div class="footer-coluna">
