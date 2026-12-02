@@ -70,64 +70,37 @@
     if (history.pushState) history.pushState(null, "", url.hash);
   });
 
-  /* ---------- Animações ao rolar ----------
-     Cada bloco entra subindo poucos pixels enquanto aparece. Itens de uma
-     mesma lista entram em sequência (escalonados). */
+  /* ---------- Animações ----------
+     Só na abertura da página e nos blocos de infraestrutura.
+     O resto da página fica parado. */
   if (!reduzMovimento && "IntersectionObserver" in window) {
-    var regras = [
-      // [seletor, tipo, deslocamento em px, escalonar irmãos (ms)]
-      [".hero h1", "sobe", 24, 0],
-      [".hero-lead", "sobe", 16, 0],
-      [".hero-acoes", "sobe", 16, 0],
-      [".faixa", "fade", 0, 0],
-      [".cabeca h2, .contato h2", "sobe", 24, 0],
-      [".cabeca .lead, .cabeca .link-seta", "sobe", 16, 0],
-      [".cartao", "sobe", 24, 90],
-      [".infra-item", "sobe", 24, 100],
-      [".passo", "sobe", 16, 110],
-      [".faq-item", "sobe", 12, 60],
-      [".contato-lado", "sobe", 16, 0],
-      [".pagina-topo h1, .pagina-topo .legenda", "sobe", 24, 0],
-      [".pagina-topo .apoio", "sobe", 16, 0],
-      [".texto-legal > *", "fade", 0, 0],
-      [".footer-coluna", "sobe", 12, 70],
-      [".footer-marca", "fade", 0, 0]
-    ];
     var alvos = [];
-    regras.forEach(function (r) {
-      var grupos = new Map();
-      document.querySelectorAll(r[0]).forEach(function (el) {
-        if (el.hasAttribute("data-anim")) return;
-        el.setAttribute("data-anim", r[1]);
-        if (r[2]) el.style.setProperty("--anim-y", r[2] + "px");
-        if (r[3]) {
-          var pai = el.parentElement;
-          var i = grupos.get(pai) || 0;
-          el.style.setProperty("--anim-atraso", (i * r[3]) + "ms");
-          grupos.set(pai, i + 1);
-        }
-        alvos.push(el);
-      });
-    });
-    // Abertura da página: título, texto e botão do topo em sequência
+    var marcar = function (el, tipo, y, atraso) {
+      el.setAttribute("data-anim", tipo);
+      if (y) el.style.setProperty("--anim-y", y + "px");
+      el.style.setProperty("--anim-atraso", atraso + "ms");
+      alvos.push(el);
+    };
     [".hero h1", ".hero-lead", ".hero-acoes", ".faixa"].forEach(function (sel, i) {
       var el = document.querySelector(sel);
-      if (el) el.style.setProperty("--anim-atraso", (60 + i * 110) + "ms");
+      if (el) marcar(el, i === 3 ? "fade" : "sobe", i === 0 ? 24 : 16, 60 + i * 110);
     });
     [".pagina-topo .legenda", ".pagina-topo h1", ".pagina-topo .apoio"].forEach(function (sel, i) {
       var el = document.querySelector(sel);
-      if (el) el.style.setProperty("--anim-atraso", (80 + i * 120) + "ms");
+      if (el) marcar(el, "sobe", i === 1 ? 24 : 16, 80 + i * 120);
     });
+    document.querySelectorAll(".infra-item").forEach(function (el, i) { marcar(el, "sobe", 24, i * 100); });
 
     root.classList.add("anima");
     var obsAnim = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("em-cena"); obsAnim.unobserve(en.target); }
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        el.classList.add("em-cena");
+        obsAnim.unobserve(el);
       });
-    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
+    }, { rootMargin: "0px 0px -15% 0px", threshold: 0.2 });
     alvos.forEach(function (el) { obsAnim.observe(el); });
-
-    // Garantia: nada fica invisível se o observador não disparar (ex.: impressão, abas em segundo plano)
     window.addEventListener("beforeprint", function () { alvos.forEach(function (el) { el.classList.add("em-cena"); }); });
   }
 
@@ -176,6 +149,63 @@
       if (s) obsMenu.observe(s);
     });
   }
+
+  /* ---------- Relatos de clientes ----------
+     Montados a partir de SYSPE_CONFIG.relatos. Sem relatos, a seção continua oculta. */
+  (function () {
+    var lista = (CFG.relatos || []).filter(function (r) { return r && r.texto && r.nome; });
+
+    // Prévia: abra a página com ?previa=relatos para ver o layout com exemplos.
+    // Só aparece para quem usar esse endereço e só enquanto não houver relatos reais.
+    var previa = /[?&]previa=relatos\b/.test(location.search) && !lista.length;
+    if (previa) {
+      lista = [
+        { texto: "Exemplo de relato em destaque. Aqui entra o depoimento principal, contando o problema que a empresa tinha e o que mudou depois do trabalho com a SysPE.", nome: "Nome do Cliente", cargo: "Cargo", empresa: "Empresa" },
+        { texto: "Exemplo de relato curto, com uma ou duas frases sobre a experiência.", nome: "Outra Pessoa", cargo: "Cargo", empresa: "Empresa" },
+        { texto: "Mais um exemplo de relato para mostrar como ficam duas colunas lado a lado.", nome: "Terceira Pessoa", cargo: "Cargo" }
+      ];
+    }
+    var alvo = document.querySelector("[data-relatos]");
+    if (!alvo || !lista.length) return;
+    var prefixo = alvo.getAttribute("data-prefixo") || "";
+
+    lista.forEach(function (r, i) {
+      var fig = el("figure", "relato" + (i === 0 ? " relato-destaque" : ""));
+      var bq = el("blockquote");
+      bq.appendChild(el("p", null, r.texto));
+      fig.appendChild(bq);
+
+      var cap = el("figcaption");
+      if (r.foto) {
+        var img = document.createElement("img");
+        img.src = prefixo + r.foto;
+        img.alt = "";
+        img.width = 48;
+        img.height = 48;
+        img.loading = "lazy";
+        img.className = "relato-foto";
+        cap.appendChild(img);
+      } else {
+        var ini = el("span", "relato-foto relato-iniciais", r.nome.split(/\s+/).map(function (p) { return p[0]; }).slice(0, 2).join("").toUpperCase());
+        ini.setAttribute("aria-hidden", "true");
+        cap.appendChild(ini);
+      }
+      var quem = el("span", "relato-quem");
+      quem.appendChild(el("strong", null, r.nome));
+      var detalhe = [r.cargo, r.empresa].filter(Boolean).join(", ");
+      if (detalhe) quem.appendChild(el("span", null, detalhe));
+      cap.appendChild(quem);
+      fig.appendChild(cap);
+      alvo.appendChild(fig);
+    });
+    if (lista.length === 1) alvo.classList.add("relatos-unico");
+    if (previa) {
+      var aviso = el("p", "relatos-previa", "Prévia com relatos de exemplo. Esta seção só aparece para visitantes depois que os relatos reais forem cadastrados em assets/js/config.js.");
+      alvo.parentElement.insertBefore(aviso, alvo);
+    }
+    var secao = alvo.closest("section");
+    if (secao) secao.hidden = false;
+  })();
 
   /* ---------- Repositórios do GitHub ---------- */
   var CORES = {

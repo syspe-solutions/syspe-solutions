@@ -89,34 +89,29 @@
       </div>
     </section>
 
-    <!-- 2. Soluções: título fixo à esquerda, cartões à direita -->
+    <!-- 2. Sistemas -->
     <section class="secao" id="solucoes" aria-labelledby="solucoes-titulo">
       <div class="container dividido">
         <div class="cabeca cabeca-fixa">
-          <h2 id="solucoes-titulo" class="titulo">Do primeiro requisito à operação diária.</h2>
-          <p class="lead">Quatro frentes que se completam, do sistema novo à operação do que já existe.</p>
-          <a class="link-seta" href="#contato" data-whatsapp>Conte seu desafio <svg width="16" height="16" aria-hidden="true"><use href="#i-seta"/></svg></a>
+          <h2 id="solucoes-titulo" class="titulo">Desenvolvimento e integração de sistemas</h2>
+          <p class="lead">Do sistema novo ao legado que precisa continuar rodando enquanto muda.</p>
         </div>
-        <div class="cartoes">
-          <article class="cartao">
+        <div class="lista-servicos">
+          <article class="servico">
             <h3>Sistemas sob medida</h3>
-            <p>Aplicações web e de back-office feitas para o processo do cliente, e não o contrário.</p>
-            <p class="cartao-tags">Aplicações web · Back-office · Portais internos</p>
+            <p>Aplicações web e de back-office desenhadas a partir do processo que a empresa já usa.</p>
           </article>
-          <article class="cartao">
+          <article class="servico">
             <h3>Integrações e APIs</h3>
-            <p>Conectamos ERPs, CRMs e sistemas antigos, com contratos claros e rastreabilidade.</p>
-            <p class="cartao-tags">ERP · CRM · Sistemas legados</p>
+            <p>Conectamos ERP, CRM e sistemas antigos por API, com registro de cada troca de dados para saber onde algo falhou.</p>
           </article>
-          <article class="cartao">
+          <article class="servico">
             <h3>Observabilidade</h3>
-            <p>Monitoramento e alertas para achar problemas antes dos usuários.</p>
-            <p class="cartao-tags">Métricas · Logs · Alertas</p>
+            <p>Painéis e alertas que avisam a equipe quando algo sai do normal, antes de virar chamado.</p>
           </article>
-          <article class="cartao">
+          <article class="servico">
             <h3>Modernização</h3>
-            <p>Evolução aos poucos de sistemas que já existem, sem reescritas arriscadas.</p>
-            <p class="cartao-tags">Migração gradual · Sem parar a operação</p>
+            <p>Substituímos partes de sistemas antigos aos poucos, sem desligar o que está funcionando.</p>
           </article>
         </div>
       </div>
@@ -168,44 +163,51 @@
       </div>
     </section>
 
-    <!-- 4. Processo: faixa escura com linha do tempo -->
+    <!-- 4. Processo -->
     <section class="secao secao-noite" id="processo" aria-labelledby="processo-titulo">
-      <div class="container">
-        <div class="cabeca cabeca-linha">
-          <h2 id="processo-titulo" class="titulo">Quatro etapas, nesta ordem.</h2>
-          <p class="lead">Ciclos de 15 dias, com software em uso desde cedo e acompanhamento depois da entrega.</p>
+      <div class="container dividido">
+        <div class="cabeca">
+          <h2 id="processo-titulo" class="titulo">Como trabalhamos</h2>
+          <p class="lead">Em ciclos de 15 dias. Ao fim de cada ciclo, alguma parte nova já está em uso.</p>
         </div>
         <ol class="passos">
           <li class="passo">
-            <span class="passo-num" aria-hidden="true">01</span>
             <h3>Entendimento</h3>
-            <p>Mapear o problema e o que significa sucesso.</p>
+            <p>Mapeamos o problema e combinamos o que conta como sucesso.</p>
           </li>
           <li class="passo">
-            <span class="passo-num" aria-hidden="true">02</span>
             <h3>Entregas curtas</h3>
-            <p>Ciclos de 15 dias, com software em uso desde cedo.</p>
+            <p>A primeira versão entra em uso cedo e cresce a cada ciclo.</p>
           </li>
           <li class="passo">
-            <span class="passo-num" aria-hidden="true">03</span>
             <h3>Qualidade</h3>
-            <p>Testes automatizados, revisão de código e segurança desde o início.</p>
+            <p>Testes automatizados, revisão de código e cuidado com segurança desde o início.</p>
           </li>
           <li class="passo">
-            <span class="passo-num" aria-hidden="true">04</span>
             <h3>Evolução</h3>
-            <p>A SysPE opera e evolui o que entrega.</p>
+            <p>Depois da entrega, seguimos operando e melhorando o sistema.</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- 5. Perguntas frequentes: título fixo à esquerda, respostas à direita -->
+    <!-- 5. Relatos de clientes (preenchidos em assets/js/config.js; a seção fica oculta enquanto a lista estiver vazia) -->
+    <section class="secao secao-nevoa" id="relatos" aria-labelledby="relatos-titulo" hidden>
+      <div class="container">
+        <div class="cabeca cabeca-linha">
+          <h2 id="relatos-titulo" class="titulo">O que dizem os clientes</h2>
+          <p class="lead">Empresas que já trabalham com a SysPE contam como foi.</p>
+        </div>
+        <div class="relatos" data-relatos></div>
+      </div>
+    </section>
+
+    <!-- 6. Perguntas frequentes -->
     <section class="secao" id="duvidas" aria-labelledby="duvidas-titulo">
       <div class="container dividido">
         <div class="cabeca cabeca-fixa">
-          <h2 id="duvidas-titulo" class="titulo">Perguntas frequentes.</h2>
-          <p class="lead">Não encontrou o que procurava? <a href="#contato" data-whatsapp>Pergunte pelo WhatsApp</a>.</p>
+          <h2 id="duvidas-titulo" class="titulo">Perguntas frequentes</h2>
+          <p class="lead">Não encontrou sua dúvida? <a href="#contato" data-whatsapp>Pergunte pelo WhatsApp</a>.</p>
         </div>
         <div class="faq">
             <details class="faq-item" name="faq">
@@ -244,12 +246,12 @@
       </div>
     </section>
 
-    <!-- 6. Contato: bloco Azul SysPE -->
+    <!-- 7. Contato -->
     <section class="contato" id="contato" aria-labelledby="contato-titulo">
       <div class="container contato-grade">
-        <h2 id="contato-titulo">Fale conosco.</h2>
+        <h2 id="contato-titulo">Fale com a gente</h2>
         <div class="contato-lado">
-          <p class="lead">Descreva o desafio em poucas linhas. Quem responde é a equipe que vai construir a solução.</p>
+          <p class="lead">Conte em poucas linhas o que precisa. A conversa segue pelo WhatsApp ou por e-mail, como preferir.</p>
           <a class="btn btn-branco" href="#contato" data-whatsapp>
             <svg width="22" height="22" aria-hidden="true"><use href="#i-whatsapp"/></svg>
             Conversar no WhatsApp
